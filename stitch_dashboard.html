@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Precision Inventory - Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-dim": "#d8dadb",
+                        "on-tertiary": "#ffffff",
+                        "inverse-on-surface": "#eff1f2",
+                        "secondary-fixed-dim": "#44ddc1",
+                        "inverse-primary": "#adc7f8",
+                        "secondary": "#006b5c",
+                        "primary-container": "#00234b",
+                        "surface-container-high": "#e6e8e9",
+                        "on-primary": "#ffffff",
+                        "surface-container-highest": "#e1e3e4",
+                        "surface-container-lowest": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "primary": "#000e24",
+                        "background": "#f8fafb",
+                        "surface-variant": "#e1e3e4",
+                        "on-primary-fixed": "#001b3d",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed": "#97f3e2",
+                        "surface": "#f8fafb",
+                        "on-primary-container": "#718bb9",
+                        "error": "#ba1a1a",
+                        "surface-container": "#eceeef",
+                        "on-error": "#ffffff",
+                        "on-surface": "#191c1d",
+                        "on-surface-variant": "#43474e",
+                        "on-tertiary-container": "#39998a",
+                        "surface-tint": "#455f8a",
+                        "on-tertiary-fixed": "#00201b",
+                        "on-background": "#191c1d",
+                        "on-primary-fixed-variant": "#2c4771",
+                        "outline-variant": "#c4c6d0",
+                        "inverse-surface": "#2e3132",
+                        "tertiary": "#00110e",
+                        "on-tertiary-fixed-variant": "#005047",
+                        "secondary-container": "#68fadd",
+                        "on-secondary-container": "#007261",
+                        "on-secondary-fixed": "#00201a",
+                        "outline": "#74777f",
+                        "tertiary-fixed-dim": "#7ad7c6",
+                        "tertiary-container": "#002923",
+                        "primary-fixed": "#d6e3ff",
+                        "secondary-fixed": "#68fadd",
+                        "on-secondary": "#ffffff",
+                        "surface-bright": "#f8fafb",
+                        "surface-container-low": "#f2f4f5",
+                        "primary-fixed-dim": "#adc7f8",
+                        "on-secondary-fixed-variant": "#005145"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-secondary-container selection:text-on-secondary-container">
+<!-- SideNavBar Shell -->
+<aside class="h-screen w-64 fixed left-0 top-0 z-50 bg-[#f2f4f5] dark:bg-[#000e24] flex flex-col py-6 px-4 gap-4 no-border shadow-[1px_0_0_0_rgba(0,0,0,0.05)] font-['Inter'] text-sm font-medium">
+<div class="flex items-center gap-3 px-2 mb-6">
+<div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center overflow-hidden">
+<img alt="Precision Architect Logo" data-alt="Minimalist abstract geometric architectural logo in deep navy and vibrant teal with crisp sharp edges" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAabTzun8x_sjhmG8mxZ1hPw_5My-ZLDFcsEqILr9eXsxYisAx3HKpBOgwgv-Vmiv6EbZURumWGT91bnZjc7MzWyg67WyIjAwpAsD4LUaQSS1mg5c-bACh0Kwpj4-T3FfsYEB_2yv283D76CmBaFn1O7WShwtRA-kuJl9I9B2_s-oMaLK7Hs1pdes-wp8le-PykLhGRpQGhDVqQUvk10f8XX6__gttKcip59buN_kRBJfwQRZTC05H-yoTowkH9ulgLrU2v2UVj2tID"/>
+</div>
+<div>
+<h1 class="text-lg font-bold text-[#000e24] dark:text-[#ffffff] leading-tight">Precision Architect</h1>
+<p class="text-[10px] uppercase tracking-widest text-secondary font-bold">Inventory Control</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all duration-200 ease-in-out text-[#006b5c] dark:text-[#68fadd] font-bold border-l-4 border-[#006b5c] bg-[#e1e3e4] dark:bg-[#00234b]" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all duration-200 ease-in-out text-[#191c1d] dark:text-[#c4c6d0] opacity-80 hover:bg-[#e1e3e4] dark:hover:bg-[#00234b] hover:opacity-100" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span>Product Catalog</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all duration-200 ease-in-out text-[#191c1d] dark:text-[#c4c6d0] opacity-80 hover:bg-[#e1e3e4] dark:hover:bg-[#00234b] hover:opacity-100" href="#">
+<span class="material-symbols-outlined" data-icon="warning">warning</span>
+<span>Stock Tracking</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all duration-200 ease-in-out text-[#191c1d] dark:text-[#c4c6d0] opacity-80 hover:bg-[#e1e3e4] dark:hover:bg-[#00234b] hover:opacity-100" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span>Sales Logging</span>
+</a>
+</nav>
+<div class="mt-auto pt-6 border-t border-outline-variant/10 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-all duration-200 ease-in-out text-[#191c1d] dark:text-[#c4c6d0] opacity-80 hover:bg-[#e1e3e4] dark:hover:bg-[#00234b] hover:opacity-100" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span>Settings</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-all duration-200 ease-in-out text-[#191c1d] dark:text-[#c4c6d0] opacity-80 hover:bg-[#e1e3e4] dark:hover:bg-[#00234b] hover:opacity-100" href="#">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+<span>Support</span>
+</a>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="ml-64 min-h-screen">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center px-8 py-4 w-full ml-auto bg-[#f8fafb] dark:bg-[#000e24] shadow-sm dark:shadow-none sticky top-0 z-40 font-['Manrope'] font-bold tracking-tight">
+<div class="flex items-center gap-4 bg-[#f2f4f5] dark:bg-[#00234b] px-4 py-2 rounded-full w-96">
+<span class="material-symbols-outlined text-outline" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-full text-on-surface" placeholder="Search inventory, sales or SKUs..." type="text"/>
+</div>
+<div class="flex items-center gap-6">
+<button class="relative p-2 text-[#000e24] dark:text-[#68fadd] hover:bg-[#e1e3e4] dark:hover:bg-[#00234b] rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-secondary rounded-full"></span>
+</button>
+<div class="flex items-center gap-3 pl-4 border-l border-outline-variant/20">
+<div class="text-right">
+<p class="text-sm font-bold text-on-surface leading-none">Admin Portal</p>
+<p class="text-[10px] text-on-surface-variant font-medium">Precision Master</p>
+</div>
+<span class="material-symbols-outlined text-3xl text-primary" data-icon="account_circle" style="font-variation-settings: 'FILL' 1;">account_circle</span>
+</div>
+</div>
+</header>
+<div class="p-8 space-y-8 max-w-7xl mx-auto">
+<!-- Header Section -->
+<div class="flex justify-between items-end">
+<div>
+<h2 class="text-3xl font-extrabold font-headline tracking-tight text-primary">Dashboard Overview</h2>
+<p class="text-on-surface-variant mt-1">Surgical precision in stock intelligence.</p>
+</div>
+<button class="bg-primary text-on-primary px-6 py-2.5 rounded-lg flex items-center gap-2 font-semibold shadow-lg hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-xl" data-icon="add">add</span>
+<span>Add New Stock</span>
+</button>
+</div>
+<!-- Stats Grid: Bento Style -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-[0px_20px_40px_rgba(25,28,29,0.06)] border border-outline-variant/10">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-primary-fixed rounded-lg text-primary">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+</div>
+<span class="text-[10px] font-bold text-secondary bg-secondary-container px-2 py-1 rounded-full uppercase tracking-tighter">+12% vs LY</span>
+</div>
+<p class="text-on-surface-variant text-xs font-bold uppercase tracking-widest">Total Products</p>
+<h3 class="text-3xl font-black font-headline mt-1">12,482</h3>
+</div>
+<div class="bg-primary-container p-6 rounded-xl shadow-lg relative overflow-hidden">
+<div class="relative z-10">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-secondary-container rounded-lg text-on-secondary-container">
+<span class="material-symbols-outlined" data-icon="payments" style="font-variation-settings: 'FILL' 1;">payments</span>
+</div>
+</div>
+<p class="text-on-primary-container text-xs font-bold uppercase tracking-widest">Inventory Value</p>
+<h3 class="text-3xl font-black font-headline mt-1 text-white">$1.84M</h3>
+</div>
+<div class="absolute -right-4 -bottom-4 w-32 h-32 bg-secondary/10 rounded-full blur-3xl"></div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-[0px_20px_40px_rgba(25,28,29,0.06)] border border-outline-variant/10">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-error-container rounded-lg text-error">
+<span class="material-symbols-outlined" data-icon="warning" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-error animate-pulse"></span>
+<span class="text-[10px] font-bold text-error uppercase">Urgent</span>
+</div>
+</div>
+<p class="text-on-surface-variant text-xs font-bold uppercase tracking-widest">Low Stock Items</p>
+<h3 class="text-3xl font-black font-headline mt-1">42</h3>
+</div>
+<div class="bg-secondary p-6 rounded-xl shadow-lg">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-secondary-fixed-dim/20 rounded-lg text-white">
+<span class="material-symbols-outlined" data-icon="trending_up">trending_up</span>
+</div>
+</div>
+<p class="text-white/70 text-xs font-bold uppercase tracking-widest">Sales Today</p>
+<h3 class="text-3xl font-black font-headline mt-1 text-white">$12,940</h3>
+</div>
+</div>
+<!-- Dashboard Body: Asymmetric Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Best Sellers Chart & List (2/3 Wide) -->
+<div class="lg:col-span-2 space-y-6">
+<div class="bg-surface-container-lowest rounded-xl p-8 shadow-[0px_20px_40px_rgba(25,28,29,0.06)] border border-outline-variant/10">
+<div class="flex justify-between items-center mb-8">
+<h4 class="text-xl font-extrabold font-headline">Best Sellers This Month</h4>
+<div class="flex gap-2">
+<button class="text-xs font-bold px-3 py-1.5 rounded bg-surface-container-high text-primary">Volume</button>
+<button class="text-xs font-bold px-3 py-1.5 rounded hover:bg-surface-container-low transition-colors">Revenue</button>
+</div>
+</div>
+<div class="space-y-6">
+<!-- Item 1 -->
+<div class="group flex items-center gap-6 p-2 rounded-lg hover:bg-surface-container-low transition-all duration-300">
+<img alt="Premium Watch" class="w-16 h-16 rounded-lg object-cover" data-alt="Close-up of a high-end luxury mechanical wristwatch with silver casing and leather strap on a minimalist gray background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZA_NFWtRyDE2gM3syuPgZ8eUb7oFTgYM1zemYXp1zDJnY6RzOSDKujs8HYRxwkzIlbny29CHpKaCb2g-BqeIT87IE2W2eL4ANb4Jjeies6mMINnU7aOsneB-dS12wcVkVq6xxbJDXS7kaqkMSXz7wz93_PiTdfCenKUNT593jIiNkmGCJkBru3Je93NAW8Sc-tjCJdHoFwQV_RP-BxLKMljXpfuFPoOYbuBHlzCwk9vfGLVv3nsNKuJQLVV4W_frh-bpTfuqOPddq"/>
+<div class="flex-1">
+<h5 class="font-bold text-primary">Chromium Chronograph v.2</h5>
+<p class="text-xs text-on-surface-variant">Electronics &amp; Accessories</p>
+</div>
+<div class="text-right pr-4">
+<p class="font-black text-lg">1,204 <span class="text-xs text-on-surface-variant font-medium">units</span></p>
+<div class="w-48 h-1.5 bg-surface-container-high rounded-full mt-2 overflow-hidden">
+<div class="h-full bg-secondary rounded-full" style="width: 85%;"></div>
+</div>
+</div>
+<span class="material-symbols-outlined text-secondary opacity-0 group-hover:opacity-100 transition-opacity" data-icon="arrow_forward">arrow_forward</span>
+</div>
+<!-- Item 2 -->
+<div class="group flex items-center gap-6 p-2 rounded-lg hover:bg-surface-container-low transition-all duration-300 border-t border-outline-variant/5">
+<img alt="Ergonomic Chair" class="w-16 h-16 rounded-lg object-cover" data-alt="Modern ergonomic office chair with sleek mesh back and charcoal finish in a bright architectural studio" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTaiBkYFrNI-IRESMoKPThvx6ifT4FVpErZJgIZ-mCn_ScTpbJIS30pLlcBmW3RubWGJe2SHbEBv1Txx5Key9qmALydX_ixpvy3p1aB22W_RAVpp51OE5nAHCAuYk6OiE6b7ITnOwoBw4FWzQS_Vqh0nEyWsHZ8TVic-QzpdmESOQnDMnSl25cggDrLZN3GEn-gJnns02S1lSbd2tebO6AHU0mjelx0Rn37g_om-VVjE2xHq5E5-kJMgb_UA91YALm9_AG86JX-Ewv"/>
+<div class="flex-1">
+<h5 class="font-bold text-primary">Lumbar Master Executive</h5>
+<p class="text-xs text-on-surface-variant">Office Furniture</p>
+</div>
+<div class="text-right pr-4">
+<p class="font-black text-lg">892 <span class="text-xs text-on-surface-variant font-medium">units</span></p>
+<div class="w-48 h-1.5 bg-surface-container-high rounded-full mt-2 overflow-hidden">
+<div class="h-full bg-secondary rounded-full" style="width: 62%;"></div>
+</div>
+</div>
+<span class="material-symbols-outlined text-secondary opacity-0 group-hover:opacity-100 transition-opacity" data-icon="arrow_forward">arrow_forward</span>
+</div>
+<!-- Item 3 -->
+<div class="group flex items-center gap-6 p-2 rounded-lg hover:bg-surface-container-low transition-all duration-300 border-t border-outline-variant/5">
+<img alt="Audio Hardware" class="w-16 h-16 rounded-lg object-cover" data-alt="Professional studio monitors with sleek black finish and copper accents on a wooden desk setup" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAt4wZ_T0KDQDN4hB9HDkJQ3KxKGS3zDpDetUpGZOkIL9NzrObL_7wwaLt_vGBWoVyFLoYVVnB9-Gq8SnuHL7ttzYfvXKNEEikbnbULPTn1CExcwy4Bi2j-NEI11CdjJLhQZlMwEhAHhiDNHzwsT9O9oLnn-CFfgOdEgDTH7LIp9Q3B1_OQcIIp9j-M6nuUkGm5s46Rh9NLOT8jXO2YzBxUND0DpcVMrEuDolHOtx1WiZH4BHRx4DM-9SiUwIZtXyQZKMOA_ThvDpoz"/>
+<div class="flex-1">
+<h5 class="font-bold text-primary">Sonic Pulse Speakers</h5>
+<p class="text-xs text-on-surface-variant">Home Audio</p>
+</div>
+<div class="text-right pr-4">
+<p class="font-black text-lg">745 <span class="text-xs text-on-surface-variant font-medium">units</span></p>
+<div class="w-48 h-1.5 bg-surface-container-high rounded-full mt-2 overflow-hidden">
+<div class="h-full bg-secondary rounded-full" style="width: 50%;"></div>
+</div>
+</div>
+<span class="material-symbols-outlined text-secondary opacity-0 group-hover:opacity-100 transition-opacity" data-icon="arrow_forward">arrow_forward</span>
+</div>
+</div>
+<div class="mt-10 p-6 bg-surface-container-low rounded-xl flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
+</div>
+<div>
+<p class="font-bold text-primary">Inventory Insight</p>
+<p class="text-xs text-on-surface-variant">"Sonic Pulse" stock is depleting 20% faster than average.</p>
+</div>
+</div>
+<button class="text-secondary font-bold text-sm hover:underline">Reorder Now</button>
+</div>
+</div>
+</div>
+<!-- Recent Activity Feed (1/3 Narrow) -->
+<div class="lg:col-span-1">
+<div class="bg-surface-container-lowest rounded-xl p-8 shadow-[0px_20px_40px_rgba(25,28,29,0.06)] border border-outline-variant/10 h-full">
+<div class="flex justify-between items-center mb-8">
+<h4 class="text-xl font-extrabold font-headline">Recent Activity</h4>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-colors" data-icon="more_horiz">more_horiz</span>
+</div>
+<div class="relative space-y-8 before:absolute before:left-3.5 before:top-2 before:bottom-2 before:w-px before:bg-outline-variant/20">
+<!-- Activity 1 -->
+<div class="relative flex gap-4 pl-10">
+<div class="absolute left-0 top-1 w-7 h-7 rounded-full bg-primary flex items-center justify-center z-10 border-4 border-surface-container-lowest">
+<span class="material-symbols-outlined text-white text-[14px]" data-icon="shopping_cart">shopping_cart</span>
+</div>
+<div>
+<p class="text-sm font-bold text-on-surface">Batch order completed</p>
+<p class="text-xs text-on-surface-variant mt-1">240 units of 'Chromium Chronograph' shipped to Warehouse A.</p>
+<span class="text-[10px] font-bold text-secondary uppercase tracking-widest mt-2 block">12 Minutes Ago</span>
+</div>
+</div>
+<!-- Activity 2 -->
+<div class="relative flex gap-4 pl-10">
+<div class="absolute left-0 top-1 w-7 h-7 rounded-full bg-error flex items-center justify-center z-10 border-4 border-surface-container-lowest">
+<span class="material-symbols-outlined text-white text-[14px]" data-icon="priority_high">priority_high</span>
+</div>
+<div>
+<p class="text-sm font-bold text-on-surface">Low stock alert</p>
+<p class="text-xs text-on-surface-variant mt-1">'Nordic Table Lamp' has dropped below the 15-unit threshold.</p>
+<span class="text-[10px] font-bold text-secondary uppercase tracking-widest mt-2 block">2 Hours Ago</span>
+</div>
+</div>
+<!-- Activity 3 -->
+<div class="relative flex gap-4 pl-10">
+<div class="absolute left-0 top-1 w-7 h-7 rounded-full bg-secondary flex items-center justify-center z-10 border-4 border-surface-container-lowest">
+<span class="material-symbols-outlined text-white text-[14px]" data-icon="add_box">add_box</span>
+</div>
+<div>
+<p class="text-sm font-bold text-on-surface">New inventory added</p>
+<p class="text-xs text-on-surface-variant mt-1">Sarah M. added 500 units of 'Eco-Friendly Yoga Mat'.</p>
+<span class="text-[10px] font-bold text-secondary uppercase tracking-widest mt-2 block">4 Hours Ago</span>
+</div>
+</div>
+<!-- Activity 4 -->
+<div class="relative flex gap-4 pl-10">
+<div class="absolute left-0 top-1 w-7 h-7 rounded-full bg-outline flex items-center justify-center z-10 border-4 border-surface-container-lowest">
+<span class="material-symbols-outlined text-white text-[14px]" data-icon="person">person</span>
+</div>
+<div>
+<p class="text-sm font-bold text-on-surface">New vendor registered</p>
+<p class="text-xs text-on-surface-variant mt-1">'Zenith Supplies Co.' has been approved as a tier-1 supplier.</p>
+<span class="text-[10px] font-bold text-secondary uppercase tracking-widest mt-2 block">Yesterday</span>
+</div>
+</div>
+</div>
+<button class="w-full mt-10 py-3 text-sm font-bold text-on-surface-variant hover:text-primary hover:bg-surface-container transition-all rounded-lg border border-outline-variant/30">
+                            View Full Audit Log
+                        </button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Contextual Pulse Indicator (Bottom Right) -->
+<div class="fixed bottom-8 right-8 flex items-center gap-3 bg-primary text-white px-4 py-3 rounded-full shadow-2xl z-50">
+<div class="relative flex h-3 w-3">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-3 w-3 bg-secondary"></span>
+</div>
+<span class="text-xs font-bold tracking-tight">System Live: 24 active sales</span>
+</div>
+</body></html>

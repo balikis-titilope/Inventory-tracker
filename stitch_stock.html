@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "surface-dim": "#d8dadb",
+                "on-tertiary": "#ffffff",
+                "inverse-on-surface": "#eff1f2",
+                "secondary-fixed-dim": "#44ddc1",
+                "inverse-primary": "#adc7f8",
+                "secondary": "#006b5c",
+                "primary-container": "#00234b",
+                "surface-container-high": "#e6e8e9",
+                "on-primary": "#ffffff",
+                "surface-container-highest": "#e1e3e4",
+                "surface-container-lowest": "#ffffff",
+                "error-container": "#ffdad6",
+                "primary": "#000e24",
+                "background": "#f8fafb",
+                "surface-variant": "#e1e3e4",
+                "on-primary-fixed": "#001b3d",
+                "on-error-container": "#93000a",
+                "tertiary-fixed": "#97f3e2",
+                "surface": "#f8fafb",
+                "on-primary-container": "#718bb9",
+                "error": "#ba1a1a",
+                "surface-container": "#eceeef",
+                "on-error": "#ffffff",
+                "on-surface": "#191c1d",
+                "on-surface-variant": "#43474e",
+                "on-tertiary-container": "#39998a",
+                "surface-tint": "#455f8a",
+                "on-tertiary-fixed": "#00201b",
+                "on-background": "#191c1d",
+                "on-primary-fixed-variant": "#2c4771",
+                "outline-variant": "#c4c6d0",
+                "inverse-surface": "#2e3132",
+                "tertiary": "#00110e",
+                "on-tertiary-fixed-variant": "#005047",
+                "secondary-container": "#68fadd",
+                "on-secondary-container": "#007261",
+                "on-secondary-fixed": "#00201a",
+                "outline": "#74777f",
+                "tertiary-fixed-dim": "#7ad7c6",
+                "tertiary-container": "#002923",
+                "primary-fixed": "#d6e3ff",
+                "secondary-fixed": "#68fadd",
+                "on-secondary": "#ffffff",
+                "surface-bright": "#f8fafb",
+                "surface-container-low": "#f2f4f5",
+                "primary-fixed-dim": "#adc7f8",
+                "on-secondary-fixed-variant": "#005145"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+            },
+            "fontFamily": {
+                "headline": ["Manrope"],
+                "body": ["Inter"],
+                "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3 { font-family: 'Manrope', sans-serif; }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface min-h-screen">
+<!-- SideNavBar (Authority Source: JSON) -->
+<aside class="h-screen w-64 fixed left-0 top-0 z-50 bg-[#f2f4f5] dark:bg-[#000e24] flex flex-col py-6 px-4 gap-4 shadow-[1px_0_0_0_rgba(0,0,0,0.05)] font-['Inter'] text-sm font-medium">
+<div class="flex items-center gap-3 px-2 mb-6">
+<div class="w-10 h-10 rounded-lg bg-primary flex items-center justify-center text-white overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Minimalist geometric architectural logo icon in high-contrast navy and white, professional aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0CX_Ag8ewSu4bK_jCrc34NpojbrX4DCtN74mnYrvVcSoXljRvt8qdwv2Wh3yaclLHVUf8A5mc4SjsDpIbr79bsa7v_SwULdHoUYvnEOG43bzPO7mh8vBdhT0rwMMPBuq5vcxKJed0PpVdDAdK6Kga8P-RFfmhhmoSMXF0HQx4CJ0W252y9P-N9WfVpIWE7HRRPQECTDQzlMTtMl_Bqof-vi1WvbywjHU39dG68-cEnI5jG6-A4xtH2OgEitzU56Z0T10sE0vSiQ4-"/>
+</div>
+<div>
+<h1 class="text-lg font-bold text-[#000e24] dark:text-[#ffffff] leading-tight">Precision Architect</h1>
+<p class="text-[10px] uppercase tracking-widest opacity-60">Inventory Control</p>
+</div>
+</div>
+<nav class="flex flex-col gap-1 flex-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#191c1d] dark:text-[#c4c6d0] opacity-80 hover:bg-[#e1e3e4] dark:hover:bg-[#00234b] transition-all duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#191c1d] dark:text-[#c4c6d0] opacity-80 hover:bg-[#e1e3e4] dark:hover:bg-[#00234b] transition-all duration-200" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span>Product Catalog</span>
+</a>
+<!-- Active State: Stock Tracking -->
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#006b5c] dark:text-[#68fadd] font-bold border-l-4 border-[#006b5c] bg-[#e1e3e4] dark:bg-[#00234b] transition-all duration-200" href="#">
+<span class="material-symbols-outlined">warning</span>
+<span>Stock Tracking</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#191c1d] dark:text-[#c4c6d0] opacity-80 hover:bg-[#e1e3e4] dark:hover:bg-[#00234b] transition-all duration-200" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+<span>Sales Logging</span>
+</a>
+</nav>
+<button class="w-full py-3 px-4 bg-secondary-container text-on-secondary-container rounded-lg font-bold flex items-center justify-center gap-2 mb-4 hover:opacity-90 transition-all">
+<span class="material-symbols-outlined">add</span>
+            Add New Stock
+        </button>
+<div class="flex flex-col gap-1 border-t border-outline-variant/10 pt-4">
+<a class="flex items-center gap-3 px-3 py-2 text-[#191c1d] dark:text-[#c4c6d0] opacity-80 hover:bg-[#e1e3e4] transition-all" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>Settings</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-[#191c1d] dark:text-[#c4c6d0] opacity-80 hover:bg-[#e1e3e4] transition-all" href="#">
+<span class="material-symbols-outlined">help_outline</span>
+<span>Support</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 min-h-screen">
+<!-- TopAppBar (Authority Source: JSON) -->
+<header class="sticky top-0 z-40 w-full bg-[#f8fafb] dark:bg-[#000e24] shadow-sm dark:shadow-none px-6 py-3 flex justify-between items-center font-['Manrope'] font-bold tracking-tight">
+<div class="flex items-center gap-8">
+<span class="text-xl font-black text-[#000e24] dark:text-[#ffffff]">Precision Inventory</span>
+<div class="relative group">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-low rounded-lg border-none focus:ring-2 focus:ring-secondary w-64 text-sm font-medium" placeholder="Search stock records..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-[#e1e3e4] transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full border-2 border-white"></span>
+</button>
+<button class="p-2 rounded-full hover:bg-[#e1e3e4] transition-colors">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</header>
+<div class="p-8 max-w-7xl mx-auto space-y-8">
+<!-- Hero Stats / Health Pulse -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="col-span-2 bg-surface-container-lowest p-8 rounded-xl flex flex-col justify-between relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-8 opacity-10 group-hover:scale-110 transition-transform duration-700">
+<span class="material-symbols-outlined text-9xl">analytics</span>
+</div>
+<div class="relative z-10">
+<h2 class="text-display-sm text-primary font-extrabold tracking-tight mb-2">Inventory Health</h2>
+<p class="text-on-surface-variant font-medium mb-6">Real-time pulse of your warehouse distribution.</p>
+<div class="flex items-end gap-12">
+<div>
+<div class="text-4xl font-black text-secondary flex items-center gap-2">
+                                    94.2%
+                                    <span class="w-3 h-3 bg-secondary rounded-full animate-pulse"></span>
+</div>
+<span class="text-xs font-bold uppercase tracking-widest text-outline">Optimum Level</span>
+</div>
+<div>
+<div class="text-4xl font-black text-primary">1,248</div>
+<span class="text-xs font-bold uppercase tracking-widest text-outline">Active SKUs</span>
+</div>
+<div>
+<div class="text-4xl font-black text-error">12</div>
+<span class="text-xs font-bold uppercase tracking-widest text-outline">Low Stock Alerts</span>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-primary text-white p-8 rounded-xl flex flex-col justify-center">
+<h3 class="text-xl font-bold mb-4">Quick Action</h3>
+<p class="text-primary-fixed-dim text-sm mb-6 leading-relaxed">System has identified 3 suppliers with optimized lead times for your pending restocks.</p>
+<button class="bg-secondary-container text-on-secondary-container px-6 py-3 rounded-lg font-bold flex items-center justify-center gap-2 hover:scale-[0.98] transition-transform">
+<span class="material-symbols-outlined">local_shipping</span>
+                        Auto-Replenish All
+                    </button>
+</div>
+</section>
+<!-- Main Asymmetric Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Low Stock Alerts (Bento Style) -->
+<section class="lg:col-span-8 space-y-6">
+<div class="flex items-center justify-between">
+<h3 class="text-2xl font-black text-primary tracking-tight">Critical Stock Levels</h3>
+<button class="text-secondary font-bold text-sm flex items-center gap-1 hover:underline">
+                            View Full Catalog <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<!-- Critical Item Card -->
+<div class="bg-surface-container-lowest p-6 rounded-xl group hover:shadow-xl hover:shadow-primary/5 transition-all">
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 bg-surface-container rounded-lg flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="High-end minimalist industrial tool, architectural metal finish, studio lighting on dark background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCa96X9r86pFvWzGOBfEmnCuDjJJAQdYySk6aVzImt4INnbJhosWZX-3VUppl71L5t5byFD1i0iENztsMr-_xdXz62qjQsgjycozXIThcgwOs6jeRVe2Gqv_6CRSlUb-H6b5qUQb9hkDNuqeqPRImj49j7_tXzoe7DAGjjtMxPLm13dsexG-Mg_5UdRLdKrNR7h8zfgFvitCSe1NFCYZNQFTRr9rVAsio1JnXTTbv73Z8CubPlMjxXp3wdaB1xaAOZvZMKxnQgMhitJ"/>
+</div>
+<span class="px-3 py-1 bg-error-container text-on-error-container text-[10px] font-black uppercase rounded-full">CRITICAL: 5 LEFT</span>
+</div>
+<h4 class="font-bold text-primary mb-1">Steel Framing Joint X-2</h4>
+<p class="text-xs text-outline mb-4">SKU: SFJ-9920-B</p>
+<div class="w-full bg-surface-container-high h-2 rounded-full overflow-hidden mb-2">
+<div class="bg-error h-full w-[15%]"></div>
+</div>
+<div class="flex justify-between text-[10px] font-bold text-outline">
+<span>MIN: 30</span>
+<span>TARGET: 200</span>
+</div>
+</div>
+<!-- Warning Item Card -->
+<div class="bg-surface-container-lowest p-6 rounded-xl group hover:shadow-xl hover:shadow-primary/5 transition-all">
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 bg-surface-container rounded-lg flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Brushed aluminum architectural hardware, close-up texture, sleek modern design, professional soft box lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHY_34quFgWUlS0sDh0j2D9Tl8fYdUhorV0FZm4nyfSVHAnqYyRBfr0XlMAlu3EtyHVffootO9XhPMW5J6N3Cka5bJko08X71dMEQL6wOcniDChRmDI9QFuRrAAHV5cx_5e16L4QrCDuYi_6zyh-F4vz6SqBuZLxZ21eu8gT7Shou2axOWg1YnOlcJSIIyek_q-QTpicxLEfhR4e2jG8x8UQO38O6Pl_fJmxIxy6DpW22eYxASWlI9cISAjJtYCbHhrLj64dOdoFtw"/>
+</div>
+<span class="px-3 py-1 bg-[#fff1cc] text-[#664d03] text-[10px] font-black uppercase rounded-full">LOW: 42 LEFT</span>
+</div>
+<h4 class="font-bold text-primary mb-1">Precision Bolt Set (M8)</h4>
+<p class="text-xs text-outline mb-4">SKU: PBS-8812</p>
+<div class="w-full bg-surface-container-high h-2 rounded-full overflow-hidden mb-2">
+<div class="bg-[#ffc107] h-full w-[40%]"></div>
+</div>
+<div class="flex justify-between text-[10px] font-bold text-outline">
+<span>MIN: 100</span>
+<span>TARGET: 500</span>
+</div>
+</div>
+</div>
+<!-- Stock In/Out History -->
+<div class="bg-surface-container-low rounded-xl overflow-hidden">
+<div class="p-6 border-b border-outline-variant/10 flex items-center justify-between bg-surface-container-lowest">
+<h3 class="font-bold text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">history</span>
+                                Stock In/Out History
+                            </h3>
+<button class="text-xs font-bold uppercase tracking-widest text-secondary hover:opacity-70 transition-opacity">Export Log</button>
+</div>
+<div class="divide-y divide-outline-variant/5">
+<div class="p-4 flex items-center gap-4 hover:bg-surface-container transition-colors">
+<div class="w-10 h-10 rounded-full bg-secondary-container/20 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">south_east</span>
+</div>
+<div class="flex-1">
+<p class="text-sm font-bold text-primary">Inbound Delivery: Cargo-44</p>
+<p class="text-xs text-outline">Ref: #INV-00912 • 4:22 PM</p>
+</div>
+<div class="text-right">
+<p class="text-sm font-bold text-secondary">+240 Units</p>
+<p class="text-[10px] text-outline font-medium">Warehouse A</p>
+</div>
+</div>
+<div class="p-4 flex items-center gap-4 hover:bg-surface-container transition-colors">
+<div class="w-10 h-10 rounded-full bg-error-container/20 flex items-center justify-center text-error">
+<span class="material-symbols-outlined">north_east</span>
+</div>
+<div class="flex-1">
+<p class="text-sm font-bold text-primary">Order Fulfillment: #88219</p>
+<p class="text-xs text-outline">Outbound • 1:15 PM</p>
+</div>
+<div class="text-right">
+<p class="text-sm font-bold text-error">-12 Units</p>
+<p class="text-[10px] text-outline font-medium">Main Hub</p>
+</div>
+</div>
+<div class="p-4 flex items-center gap-4 hover:bg-surface-container transition-colors">
+<div class="w-10 h-10 rounded-full bg-secondary-container/20 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">south_east</span>
+</div>
+<div class="flex-1">
+<p class="text-sm font-bold text-primary">Return Processed: #9902</p>
+<p class="text-xs text-outline">Ref: #RET-22 • 10:45 AM</p>
+</div>
+<div class="text-right">
+<p class="text-sm font-bold text-secondary">+2 Units</p>
+<p class="text-[10px] text-outline font-medium">Internal QC</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Sidebar column -->
+<section class="lg:col-span-4 space-y-6">
+<!-- Upcoming Restocks -->
+<div class="bg-surface-container-highest p-6 rounded-xl border-l-4 border-secondary">
+<h3 class="font-bold text-primary mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined">pending_actions</span>
+                            Upcoming Restock
+                        </h3>
+<div class="space-y-4">
+<div class="p-4 bg-surface-container-lowest rounded-lg">
+<div class="flex items-center justify-between mb-2">
+<span class="text-[10px] font-black uppercase text-outline">Tomorrow, 09:00</span>
+<span class="w-2 h-2 bg-secondary rounded-full"></span>
+</div>
+<p class="text-sm font-bold text-primary mb-1">Structural Glass Panels</p>
+<p class="text-xs text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">local_shipping</span>
+                                    Carrier: SwiftLogistics
+                                </p>
+</div>
+<div class="p-4 bg-surface-container-lowest rounded-lg opacity-60">
+<div class="flex items-center justify-between mb-2">
+<span class="text-[10px] font-black uppercase text-outline">Oct 24, 14:30</span>
+</div>
+<p class="text-sm font-bold text-primary mb-1">Industrial Adhesive</p>
+<p class="text-xs text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">inventory</span>
+                                    Quantity: 500L
+                                </p>
+</div>
+</div>
+<button class="w-full mt-4 py-2 text-sm font-bold text-secondary border border-secondary/20 rounded-lg hover:bg-secondary/5 transition-colors">
+                            Schedule Restock
+                        </button>
+</div>
+<!-- Visual Health Map -->
+<div class="bg-surface-container-low rounded-xl p-6">
+<h3 class="font-bold text-primary mb-4">Inventory Heatmap</h3>
+<div class="aspect-square bg-surface-container-highest rounded-lg relative overflow-hidden">
+<img class="w-full h-full object-cover mix-blend-multiply opacity-50" data-alt="Abstract heatmap visualization with glowing teal and deep navy nodes, representing data density in a sleek modern digital UI" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4X6laoFiFL0Y1E7rYQdhJqoPSvtpqBgv2nwAoVawyPyUIB5q02SRNmrOC4aSBo2Bq8_hzlLUprznX187v61tia740tWF1HqjnnNLHhgIj6ib8bpwd843h5CfiXSF79amVY4Huqm2W01tR2C7Mc3X-XEghVEPoLZ-r0BzMA4dGrmXelrf_Wr5LeXGJtaLTl67F6McTtY8qkuJBOeTM94peFu6WouV6ABNRHqBCht0ceiPhxU8yfLYqEkbXkvccyMOaIzjk5__oZIik"/>
+<div class="absolute inset-0 p-4 grid grid-cols-3 grid-rows-3 gap-2">
+<div class="bg-secondary/20 border border-secondary/40 rounded"></div>
+<div class="bg-secondary/40 border border-secondary/60 rounded"></div>
+<div class="bg-secondary/10 border border-secondary/20 rounded"></div>
+<div class="bg-error/20 border border-error/40 rounded"></div>
+<div class="bg-secondary/60 border border-secondary/80 rounded"></div>
+<div class="bg-secondary/20 border border-secondary/40 rounded"></div>
+<div class="bg-secondary/30 border border-secondary/50 rounded"></div>
+<div class="bg-error/40 border border-error/60 rounded"></div>
+<div class="bg-secondary/10 border border-secondary/20 rounded"></div>
+</div>
+</div>
+<p class="mt-4 text-[10px] text-outline text-center font-medium leading-relaxed">
+                            Aisles 4 and 9 are currently exceeding capacity. Recommend re-binning for optimized picking flow.
+                        </p>
+</div>
+</section>
+</div>
+</div>
+</main>
+</body></html>

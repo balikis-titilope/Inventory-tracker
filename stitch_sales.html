@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sales Logging - Precision Inventory</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-dim": "#d8dadb",
+                        "on-tertiary": "#ffffff",
+                        "inverse-on-surface": "#eff1f2",
+                        "secondary-fixed-dim": "#44ddc1",
+                        "inverse-primary": "#adc7f8",
+                        "secondary": "#006b5c",
+                        "primary-container": "#00234b",
+                        "surface-container-high": "#e6e8e9",
+                        "on-primary": "#ffffff",
+                        "surface-container-highest": "#e1e3e4",
+                        "surface-container-lowest": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "primary": "#000e24",
+                        "background": "#f8fafb",
+                        "surface-variant": "#e1e3e4",
+                        "on-primary-fixed": "#001b3d",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed": "#97f3e2",
+                        "surface": "#f8fafb",
+                        "on-primary-container": "#718bb9",
+                        "error": "#ba1a1a",
+                        "surface-container": "#eceeef",
+                        "on-error": "#ffffff",
+                        "on-surface": "#191c1d",
+                        "on-surface-variant": "#43474e",
+                        "on-tertiary-container": "#39998a",
+                        "surface-tint": "#455f8a",
+                        "on-tertiary-fixed": "#00201b",
+                        "on-background": "#191c1d",
+                        "on-primary-fixed-variant": "#2c4771",
+                        "outline-variant": "#c4c6d0",
+                        "inverse-surface": "#2e3132",
+                        "tertiary": "#00110e",
+                        "on-tertiary-fixed-variant": "#005047",
+                        "secondary-container": "#68fadd",
+                        "on-secondary-container": "#007261",
+                        "on-secondary-fixed": "#00201a",
+                        "outline": "#74777f",
+                        "tertiary-fixed-dim": "#7ad7c6",
+                        "tertiary-container": "#002923",
+                        "primary-fixed": "#d6e3ff",
+                        "secondary-fixed": "#68fadd",
+                        "on-secondary": "#ffffff",
+                        "surface-bright": "#f8fafb",
+                        "surface-container-low": "#f2f4f5",
+                        "primary-fixed-dim": "#adc7f8",
+                        "on-secondary-fixed-variant": "#005145"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3 { font-family: 'Manrope', sans-serif; }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface flex min-h-screen">
+<!-- SideNavBar -->
+<aside class="h-screen w-64 fixed left-0 top-0 z-50 bg-[#f2f4f5] dark:bg-[#000e24] flex flex-col py-6 px-4 gap-4 no-border shadow-[1px_0_0_0_rgba(0,0,0,0.05)] font-['Inter'] text-sm font-medium">
+<div class="flex items-center gap-3 px-2 mb-6">
+<div class="w-10 h-10 rounded-lg bg-primary flex items-center justify-center text-white">
+<span class="material-symbols-outlined" data-icon="architecture">architecture</span>
+</div>
+<div>
+<h2 class="text-lg font-bold text-[#000e24] dark:text-[#ffffff] leading-tight">Precision Architect</h2>
+<p class="text-xs opacity-60">Inventory Control</p>
+</div>
+</div>
+<nav class="flex flex-col gap-1 flex-grow">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#191c1d] dark:text-[#c4c6d0] opacity-80 hover:bg-[#e1e3e4] transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#191c1d] dark:text-[#c4c6d0] opacity-80 hover:bg-[#e1e3e4] transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span>Product Catalog</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#191c1d] dark:text-[#c4c6d0] opacity-80 hover:bg-[#e1e3e4] transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="warning">warning</span>
+<span>Stock Tracking</span>
+</a>
+<!-- Active State -->
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#006b5c] dark:text-[#68fadd] font-bold border-l-4 border-[#006b5c] bg-[#e1e3e4] dark:bg-[#00234b] transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span>Sales Logging</span>
+</a>
+</nav>
+<div class="mt-auto pt-6 border-t border-outline-variant/10 flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#191c1d] dark:text-[#c4c6d0] opacity-80 hover:bg-[#e1e3e4] transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span>Settings</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#191c1d] dark:text-[#c4c6d0] opacity-80 hover:bg-[#e1e3e4] transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+<span>Support</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 ml-64 min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="docked full-width top-0 sticky z-40 bg-[#f8fafb] dark:bg-[#000e24] shadow-sm dark:shadow-none flex justify-between items-center px-6 py-3 w-full ml-auto">
+<div class="flex items-center gap-4">
+<h1 class="text-xl font-black text-[#000e24] dark:text-[#ffffff] font-['Manrope'] tracking-tight">Sales Logging</h1>
+<div class="hidden md:flex items-center bg-surface-container-low px-4 py-1.5 rounded-full">
+<span class="material-symbols-outlined text-sm mr-2 opacity-50" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-64 placeholder:text-on-surface-variant/50" placeholder="Scan or search products..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4 text-[#000e24] dark:text-[#68fadd]">
+<button class="p-2 rounded-full hover:bg-[#e1e3e4] transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 rounded-full hover:bg-[#e1e3e4] transition-colors">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Content Area -->
+<div class="p-8 grid grid-cols-12 gap-8 flex-1 items-start">
+<!-- Product Selection (Bento Style Left) -->
+<section class="col-span-12 lg:col-span-8 space-y-8">
+<div class="flex items-end justify-between">
+<div>
+<p class="text-xs font-bold uppercase tracking-widest text-secondary mb-1">Catalog Access</p>
+<h2 class="text-3xl font-extrabold tracking-tight">Add Items to Sale</h2>
+</div>
+<div class="flex gap-2">
+<button class="px-4 py-2 bg-surface-container-highest rounded-lg text-xs font-bold hover:bg-surface-dim transition-colors">ALL ITEMS</button>
+<button class="px-4 py-2 text-xs font-bold opacity-40 hover:opacity-100 transition-opacity">FREQUENT</button>
+<button class="px-4 py-2 text-xs font-bold opacity-40 hover:opacity-100 transition-opacity">RECENT</button>
+</div>
+</div>
+<!-- Product Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+<!-- Product Card -->
+<div class="group bg-surface-container-lowest p-5 rounded-xl hover:bg-surface-container-low transition-all cursor-pointer shadow-[0_4px_20px_rgba(0,0,0,0.02)] border border-outline-variant/10">
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 rounded-lg bg-primary-container/5 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="precision_manufacturing">precision_manufacturing</span>
+</div>
+<span class="text-xs font-bold px-2 py-1 bg-secondary-fixed-dim/20 text-on-secondary-container rounded">IN STOCK</span>
+</div>
+<h3 class="font-bold text-lg mb-1 group-hover:text-secondary transition-colors">Titanium Bolt-X</h3>
+<p class="text-xs opacity-50 mb-4 tracking-tight">SKU: TBX-9902-L</p>
+<div class="flex justify-between items-center">
+<span class="text-xl font-black">$124.50</span>
+<button class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center hover:scale-105 active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+</button>
+</div>
+</div>
+<div class="group bg-surface-container-lowest p-5 rounded-xl hover:bg-surface-container-low transition-all cursor-pointer shadow-[0_4px_20px_rgba(0,0,0,0.02)] border border-outline-variant/10">
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 rounded-lg bg-primary-container/5 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="settings_input_component">settings_input_component</span>
+</div>
+<span class="text-xs font-bold px-2 py-1 bg-secondary-fixed-dim/20 text-on-secondary-container rounded">IN STOCK</span>
+</div>
+<h3 class="font-bold text-lg mb-1 group-hover:text-secondary transition-colors">Neural Hub V2</h3>
+<p class="text-xs opacity-50 mb-4 tracking-tight">SKU: NHV-0012-P</p>
+<div class="flex justify-between items-center">
+<span class="text-xl font-black">$890.00</span>
+<button class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center hover:scale-105 active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+</button>
+</div>
+</div>
+<div class="group bg-surface-container-lowest p-5 rounded-xl hover:bg-surface-container-low transition-all cursor-pointer shadow-[0_4px_20px_rgba(0,0,0,0.02)] border border-outline-variant/10">
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 rounded-lg bg-primary-container/5 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="layers">layers</span>
+</div>
+<span class="text-xs font-bold px-2 py-1 bg-error-container text-on-error-container rounded">LOW STOCK</span>
+</div>
+<h3 class="font-bold text-lg mb-1 group-hover:text-secondary transition-colors">Flex-Core Plate</h3>
+<p class="text-xs opacity-50 mb-4 tracking-tight">SKU: FCP-441-K</p>
+<div class="flex justify-between items-center">
+<span class="text-xl font-black">$45.00</span>
+<button class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center hover:scale-105 active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Recent Sales List -->
+<div class="pt-10">
+<h3 class="text-xl font-bold mb-6">Recent Sales History</h3>
+<div class="bg-surface-container-low rounded-xl overflow-hidden">
+<table class="w-full text-left">
+<thead class="bg-surface-container-high/50">
+<tr>
+<th class="px-6 py-4 text-xs font-bold tracking-widest opacity-60">ORDER ID</th>
+<th class="px-6 py-4 text-xs font-bold tracking-widest opacity-60">CLIENT / CONTACT</th>
+<th class="px-6 py-4 text-xs font-bold tracking-widest opacity-60">ITEMS</th>
+<th class="px-6 py-4 text-xs font-bold tracking-widest opacity-60 text-right">TOTAL</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/5">
+<tr class="hover:bg-surface-container-highest/30 transition-colors">
+<td class="px-6 py-4 font-mono text-sm">#ORD-7892</td>
+<td class="px-6 py-4">
+<div class="font-bold">AeroDynamics Ltd.</div>
+<div class="text-xs opacity-50">John Doe</div>
+</td>
+<td class="px-6 py-4 text-sm">12 Units</td>
+<td class="px-6 py-4 text-right font-black">$4,250.00</td>
+</tr>
+<tr class="hover:bg-surface-container-highest/30 transition-colors">
+<td class="px-6 py-4 font-mono text-sm">#ORD-7891</td>
+<td class="px-6 py-4">
+<div class="font-bold">Smith Fabrication</div>
+<div class="text-xs opacity-50">Sarah Smith</div>
+</td>
+<td class="px-6 py-4 text-sm">3 Units</td>
+<td class="px-6 py-4 text-right font-black">$1,120.00</td>
+</tr>
+<tr class="hover:bg-surface-container-highest/30 transition-colors">
+<td class="px-6 py-4 font-mono text-sm">#ORD-7890</td>
+<td class="px-6 py-4">
+<div class="font-bold">Global Logistics</div>
+<div class="text-xs opacity-50">Mike Ross</div>
+</td>
+<td class="px-6 py-4 text-sm">45 Units</td>
+<td class="px-6 py-4 text-right font-black">$12,890.00</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<!-- Cart / Sale Summary (Fixed Position Floating Panel) -->
+<section class="col-span-12 lg:col-span-4 sticky top-24">
+<div class="glass-panel bg-white/90 border border-white p-8 rounded-2xl shadow-2xl">
+<div class="flex items-center justify-between mb-8">
+<h2 class="text-2xl font-extrabold tracking-tight">Active Sale</h2>
+<span class="w-3 h-3 bg-secondary rounded-full animate-pulse"></span>
+</div>
+<!-- Cart List -->
+<div class="space-y-6 mb-10 min-h-[200px]">
+<!-- Item -->
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center font-bold text-xs">x2</div>
+<div class="flex-1">
+<p class="font-bold">Titanium Bolt-X</p>
+<p class="text-xs opacity-50">$124.50 / unit</p>
+</div>
+<div class="text-right">
+<p class="font-bold">$249.00</p>
+<button class="text-error hover:underline text-[10px] font-bold uppercase tracking-widest">Remove</button>
+</div>
+</div>
+<!-- Item -->
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center font-bold text-xs">x1</div>
+<div class="flex-1">
+<p class="font-bold">Neural Hub V2</p>
+<p class="text-xs opacity-50">$890.00 / unit</p>
+</div>
+<div class="text-right">
+<p class="font-bold">$890.00</p>
+<button class="text-error hover:underline text-[10px] font-bold uppercase tracking-widest">Remove</button>
+</div>
+</div>
+<!-- Placeholder Empty State (If needed) -->
+<!-- <div class="h-40 border-2 border-dashed border-outline-variant/30 rounded-xl flex items-center justify-center flex-col opacity-30">
+                            <span class="material-symbols-outlined text-4xl mb-2" data-icon="shopping_basket">shopping_basket</span>
+                            <p class="text-sm font-medium">Cart is empty</p>
+                        </div> -->
+</div>
+<!-- Pricing Breakdown -->
+<div class="border-t border-outline-variant/10 pt-6 space-y-3 mb-8">
+<div class="flex justify-between text-sm">
+<span class="opacity-60">Subtotal</span>
+<span class="font-medium">$1,139.00</span>
+</div>
+<div class="flex justify-between text-sm">
+<span class="opacity-60">Tax (8%)</span>
+<span class="font-medium">$91.12</span>
+</div>
+<div class="flex justify-between items-end pt-4">
+<span class="text-lg font-black">Total Due</span>
+<span class="text-3xl font-black text-secondary tracking-tighter">$1,230.12</span>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex flex-col gap-3">
+<button class="w-full py-4 bg-primary text-white rounded-xl font-bold flex items-center justify-center gap-2 hover:scale-[1.02] active:scale-[0.98] transition-all shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined" data-icon="check_circle">check_circle</span>
+                            Complete Sale
+                        </button>
+<button class="w-full py-3 bg-secondary-container text-on-secondary-container rounded-xl font-bold flex items-center justify-center gap-2 hover:bg-secondary-fixed transition-colors">
+<span class="material-symbols-outlined" data-icon="print">print</span>
+                            Print Receipt
+                        </button>
+<button class="w-full py-3 text-on-surface opacity-40 hover:opacity-100 transition-opacity text-sm font-bold">
+                            Clear Sale List
+                        </button>
+</div>
+</div>
+<!-- Client Info Card -->
+<div class="mt-6 bg-surface-container-high/40 p-6 rounded-2xl border border-outline-variant/5">
+<div class="flex items-center gap-4">
+<img class="w-12 h-12 rounded-full object-cover" data-alt="portrait of a professional man in a dark suit against a neutral office background with soft lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJ2HqYEFyZgM2xj6ZY1sfSKKWQeY8Go6BJ9ONJ0WHxUuWI0rvhhh8NlPyEKbmACysMrDKjm9ZjdLD-kVK1I8FBxJlIHpn58q2H5W4NWO6bMQhOu5KFUDdU6wUoQtA_hlBAjvgppMO_uluNUZ8zy9O0W4AGrjjKDI9LvHDPqVzYOs4sm7BCaLZ0-_Wj7_2BU07rHj4_rVR8-At49_oRtDIvTYgsTJUrdUaZIP8Xni0a-msZN2irS3xaB06KhcgIRFFfNi9_4bI6Grdt"/>
+<div class="flex-1">
+<p class="text-xs opacity-50 font-bold uppercase">Assigned Client</p>
+<p class="font-bold">AeroDynamics Ltd.</p>
+</div>
+<button class="text-secondary">
+<span class="material-symbols-outlined" data-icon="edit">edit</span>
+</button>
+</div>
+</div>
+</section>
+</div>
+</main>
+</body></html>
